@@ -18,8 +18,8 @@ public class RegisterTests
     {
         _welcomePage.OpenWelcomePage();
         var user = new UserBuilder()
-            .WithEmail("tutu@gmail.com")//.WithEmail(Utils.StringUtils.GenerateRandomString(10) + "@gmail.com")
-            .WithPassword("murLyamur@%&")//.WithPassword(Utils.StringUtils.GenerateRandomString(10))
+            .WithEmail(Utils.StringUtils.GenerateRandomString(10) + "@gmail.com")
+            .WithPassword(Utils.StringUtils.GenerateRandomString(10))
             .Build();
         _registerForm.RegisterUser(user);
         //Thread.Sleep(2000);

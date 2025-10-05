@@ -14,7 +14,7 @@ public class RegisterForm : BasePage
     public InputElement RegisterPasswordFieldInput => new InputElement(_registerPasswordFieldLocator);
     //public InputElement RegisterButtonInput => new InputElement(_registerButtonLocator);
     
-    // меняем на ButtonElement для использования ClickIfEnabled()
+    // поменяла на ButtonElement для использования ClickIfEnabled()
     public ButtonElement RegisterButton => new ButtonElement(_registerButtonLocator);
 
     public void RegisterUser(User user)
