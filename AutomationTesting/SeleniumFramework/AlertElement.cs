@@ -5,7 +5,7 @@ namespace AutomationTesting.SeleniumFramework;
 
 public class AlertElement
 {
-    protected IWebDriver Driver = BrowserUtils.Driver;
+    protected IWebDriver Driver = Utils.BrowserUtils.Driver;
 
     public bool IsAlertPresent(int timeOutSeconds = 10)
     {

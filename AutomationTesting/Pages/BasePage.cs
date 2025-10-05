@@ -4,5 +4,5 @@ namespace AutomationTesting.Pages;
 
 public abstract class BasePage
 {
-    public IWebDriver driver = BrowserUtils.Driver;
+    public IWebDriver Driver = Utils.BrowserUtils.Driver;
 }

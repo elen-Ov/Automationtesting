@@ -4,7 +4,7 @@ using OpenQA.Selenium;
 
 namespace AutomationTesting.Pages.Forms;
 
-public class LoginForm :BasePage
+public class LoginForm : BasePage
 {
     private By LoginFieldUserLocator = By.Id("username");
     private By PasswordFieldUserLocator = By.Id("password");
