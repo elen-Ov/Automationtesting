@@ -2,8 +2,7 @@ using AutomationTesting.Builders;
 using AutomationTesting.Pages;
 using AutomationTesting.Pages.Forms;
 using OpenQA.Selenium;
-using OpenQA.Selenium.Support.UI;
-using SeleniumExtras.WaitHelpers;
+using AutomationTesting.Utils;
 
 namespace AutomationTesting.Tests;
 
@@ -11,19 +10,28 @@ public class RegisterTests
 {
     private readonly WelcomePage _welcomePage = new WelcomePage();
     private readonly RegisterForm _registerForm = new RegisterForm();
-    protected IWebDriver Driver = Utils.BrowserUtils.Driver;
+    protected IWebDriver Driver = BrowserUtils.Driver;
     
     [Test]
     public void RegisterUserTest()
     {
+        // Arrange
         _welcomePage.OpenWelcomePage();
+        // кортеж (разбивка на email и userName) или краткая запись - var (email, userName) = StringUtils.GenerateEmailAndUserName(10);
+        var result = StringUtils.GenerateEmailAndUserName(10);
+        string email = result.Email;     
+        string userName = result.UserName;
         var user = new UserBuilder()
-            .WithEmail(Utils.StringUtils.GenerateRandomString(10) + "@gmail.com")
-            .WithPassword(Utils.StringUtils.GenerateRandomString(10))
+            .WithEmail(email)
+            .WithName(userName)
+            .WithPassword(StringUtils.GenerateRandomString(10))
             .Build();
         _registerForm.RegisterUser(user);
-        //Thread.Sleep(2000);
-        /*var wait = new WebDriverWait(Driver, TimeSpan.FromSeconds(10));
-        wait.Until(ExpectedConditions.ElementToBeClickable(By.Name("register")));*/
+    
+        // Act
+        var actualUsername = _welcomePage.GetRegisteredUserName();
+    
+        // Assert
+        Assert.That(actualUsername, Is.EqualTo(user.UserName), "Tne name of registered user and actual one are not equal");
     }
 }

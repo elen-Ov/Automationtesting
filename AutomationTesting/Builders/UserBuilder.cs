@@ -32,9 +32,4 @@ public class UserBuilder
     {
         return new User(_userName, _userEmail, _userPassword);
     }
-    
-    /*public User Build()
-    {
-        return new User(_userEmail, _userPassword);
-    }*/
 }

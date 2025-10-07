@@ -9,9 +9,9 @@ public class BaseElement
     // базовый класса-обёртки для элементов в Selenium
     
     // обёртки работают с одним браузером
-    protected IWebDriver Driver = Utils.BrowserUtils.Driver;
-    protected By Locator;
-    protected WebDriverWait Wait;
+    protected readonly IWebDriver Driver = Utils.BrowserUtils.Driver;
+    protected readonly By Locator;
+    protected readonly WebDriverWait Wait;
 
     // конструктор
     public BaseElement(By locator, int timeOutSeconds = 10)

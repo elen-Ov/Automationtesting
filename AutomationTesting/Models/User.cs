@@ -13,11 +13,4 @@ public class User
         UserEmail = userEmail;
         Password = password;
     }
-    
-    /*// единый конструктор с опциональными параметрами
-    public User(string userEmail = "", string password = "")
-    {
-        UserEmail = userEmail;
-        Password = password;
-    }*/
 }

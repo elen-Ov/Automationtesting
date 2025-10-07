@@ -6,13 +6,13 @@ namespace AutomationTesting.Pages.Forms;
 
 public class LoginForm : BasePage
 {
-    private By LoginFieldUserLocator = By.Id("username");
-    private By PasswordFieldUserLocator = By.Id("password");
-    private By LoginButtonLocator = By.Name("login");
+    private readonly By _loginFieldUserLocator = By.Id("username");
+    private readonly By _passwordFieldUserLocator = By.Id("password");
+    private readonly By _loginButtonLocator = By.Name("login");
     
-    public InputElement LoginFieldUserInput => new InputElement(LoginFieldUserLocator);
-    public InputElement PasswordFieldUserInput => new InputElement(PasswordFieldUserLocator);
-    public InputElement LoginButtonInput => new InputElement(LoginButtonLocator);
+    public InputElement LoginFieldUserInput => new InputElement(_loginFieldUserLocator);
+    public InputElement PasswordFieldUserInput => new InputElement(_passwordFieldUserLocator);
+    public InputElement LoginButtonInput => new InputElement(_loginButtonLocator);
 
     public void LoginUser(User user)
     {

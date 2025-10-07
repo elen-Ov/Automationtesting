@@ -22,6 +22,7 @@ public class RegisterForm : BasePage
         RegisterEmailFieldInput.SetUpText(user.UserEmail);
         RegisterPasswordFieldInput.SetUpText(user.Password);
         //RegisterButtonInput.ClickElement();
+        RegisterButton.WaitUntilClickable();
         RegisterButton.ClickIfEnabled();
     }
 }
