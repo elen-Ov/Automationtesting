@@ -1,7 +1,6 @@
 using AutomationTesting.Models;
 using AutomationTesting.SeleniumFramework;
 using OpenQA.Selenium;
-using OpenQA.Selenium.Support.UI;
 
 namespace AutomationTesting.Pages;
 
@@ -13,8 +12,9 @@ public class BasketPage : BasePage
     // (.) обозначает текущий элемент, от которого начинается поиск, для ограничения области поиска
     private readonly By _productNameLocator = By.XPath(".//td[@class='product-name']");
     private readonly By _productPriceLocator = By.XPath(".//span[@class='woocommerce-Price-amount amount']");
-    
+    private readonly By _proceedToCheckoutButtonLocator = By.XPath("//a[@href='https://practice.automationtesting.in/checkout/']");
     private BaseElement BasketPageElement => new BaseElement(_basketPageLocator);
+    private ButtonElement ProceedToCheckoutButtonElement => new ButtonElement(_proceedToCheckoutButtonLocator);
     
     public bool IsBasketPageOpen()
     {
@@ -73,5 +73,12 @@ public class BasketPage : BasePage
             Console.WriteLine("Basket table isn't found.");
         }
         return products;
+    }
+
+    public CheckoutPage ClickProceedToCheckoutButton()
+    {
+        var button = ProceedToCheckoutButtonElement;
+        button.ClickIfEnabled();
+        return new CheckoutPage();
     }
 }

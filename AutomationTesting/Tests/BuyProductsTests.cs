@@ -2,6 +2,7 @@ using AutomationTesting.Builders;
 using AutomationTesting.Models;
 using AutomationTesting.Pages;
 using AutomationTesting.Pages.Forms;
+using AutomationTesting.Utils;
 
 namespace AutomationTesting.Tests;
 
@@ -11,6 +12,8 @@ public class BuyProductsTests
     private readonly LoginForm _loginForm = new LoginForm();
     private readonly ShopPage _shopPage = new ShopPage();
     private readonly BasketPage _basketPage = new BasketPage();
+    private readonly CheckoutPage _checkoutPage = new CheckoutPage();
+    private readonly BillingDetailsForm _billingDetailsForm = new BillingDetailsForm();
     
     [Test]
     public void BuyProductTest()
@@ -32,11 +35,28 @@ public class BuyProductsTests
         _basketPage.IsProductPresentInBasket("HTML5 Forms");
         var actualProducts = _basketPage.GetAllProductsInBasket();
     
-        // Проверяем, что список не пустой (опционально)
+        // список не пустой
         Assert.That(actualProducts, Is.Not.Empty);
-    
-        // Проверяем наличие ожидаемого товара по названию и цене
+        // проверяем наличие ожидаемого товара по названию и цене
         Assert.That(actualProducts.Any(p => p.ProductName == expectedProduct.ProductName && p.ProductPrice == expectedProduct.ProductPrice), 
             Is.True, $"Ожидаемый товар '{expectedProduct.ProductName}' с ценой '{expectedProduct.ProductPrice}' не найден в корзине");
+        
+        _basketPage.ClickProceedToCheckoutButton();
+        _checkoutPage.IsCheckoutPageOpen();
+        // возможно их нужно перенести в CheckoutPage
+        _billingDetailsForm.ClickCountryDropDownArrow();
+        _billingDetailsForm.SelectCountryDropdownByText("Belarus");
+        var stringData = StringUtils.GenerateRandomString(5);
+        var personalDate = new UserPersonalDataBuilder()
+            .WithFirstname(stringData)
+            .WithLastname(stringData)
+            .WithPhone(stringData)
+            .WithAddress(stringData)
+            .WithCity(stringData)
+            .WithState(stringData)
+            .WithPostcode(stringData)
+            .Build();
+        _billingDetailsForm.FillBillingDetailsForm(personalDate);
+        _checkoutPage.ClickPlaceOrderButton();
     }
 }

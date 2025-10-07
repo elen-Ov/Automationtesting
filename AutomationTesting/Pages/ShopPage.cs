@@ -38,11 +38,12 @@ public class ShopPage : BasePage
         button.ClickIfEnabled();
     }
 
-    public void ClickViewBasketButton(string productName)
+    public BasketPage ClickViewBasketButton(string productName)
     {
         string viewButton = string.Format(_viewBasketButtonLocator, productName);
         By buttonLocator = By.XPath(viewButton);
         ButtonElement button = new ButtonElement(buttonLocator);
         button.ClickIfEnabled();
+        return new BasketPage();
     }
 }

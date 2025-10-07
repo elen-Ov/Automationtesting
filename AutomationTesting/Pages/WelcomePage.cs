@@ -15,16 +15,15 @@ public class WelcomePage : BasePage
     public ButtonElement ShopButton => new ButtonElement(_shopButtonLocator); // каждый раз при обращении к ShopButton создаётся новый объект ButtonElement
     public InputElement UserNameInput => new InputElement(_registeredUserName);
     
-    public void ClickShopButton()
+    /*public void ClickShopButton()
     {
         var wait = new WebDriverWait(Driver, TimeSpan.FromSeconds(10));
         wait.Until(ExpectedConditions.ElementToBeClickable(_shopButtonLocator));
-    
         ShopButton.ClickIfEnabled();  // Теперь элемент свежий и кликабельный
-    }
-    /* 
+    }*/
+    
      // вариант на случай если первый метод не работает
-     public void ClickShopButton()
+     public ShopPage ClickShopButton()
     {
         int maxRetries = 3;  
         for (int i = 0; i < maxRetries; i++)
@@ -37,7 +36,7 @@ public class WelcomePage : BasePage
                 // заново создаём элемент перед кликом
                 var shopButton = new ButtonElement(_shopButtonLocator);
                 shopButton.ClickIfEnabled();
-                return;  // Успешно — выходим
+                return new ShopPage();  // успешно — выходим
             }
             catch (StaleElementReferenceException)
             {
@@ -46,7 +45,8 @@ public class WelcomePage : BasePage
                 Thread.Sleep(500);
             }
         }
-    }*/
+        return new ShopPage();
+    }
     
     public void OpenWelcomePage()
     {
