@@ -6,12 +6,12 @@ public class UserPersonalDataBuilder
 {
     private string _firstName = "";
     private string _lastName = "";
-    private string _email = ""; // тот который уже есть
+    private string _email = ""; // подтягивается в форму 
     private string _phone = "";
     private string _address = "";
     private string _city = "";
-    private string _country = ""; // dropdown
-    private string _state = ""; // dropdown
+    private string _country = ""; // есть по дефолту 
+    private string _state = ""; // есть по дефолту 
     private string _postcode = "";
 
     public UserPersonalDataBuilder WithFirstname(string firstName = "")
@@ -38,6 +38,12 @@ public class UserPersonalDataBuilder
         return this;
     }
 
+    public UserPersonalDataBuilder WithCountry(string country = "")
+    {
+        _country = country;
+        return this;
+    }
+
     public UserPersonalDataBuilder WithCity(string city = "")
     {
         _city = city;
@@ -58,6 +64,6 @@ public class UserPersonalDataBuilder
 
     public UserPersonalData Build()
     {
-        return new UserPersonalData(_firstName, _lastName, _phone, _address, _city, _state, _postcode);
+        return new UserPersonalData(_firstName, _lastName, _phone, _address, _country, _city, _state, _postcode);
     }
 }

@@ -6,14 +6,18 @@ namespace AutomationTesting.SeleniumFramework;
 //определяет поля и конструктор, которые обеспечивают взаимодействие с веб-элементами через WebDriver
 public class BaseElement  
 {
-    // базовый класса-обёртки для элементов в Selenium
+    // базовый класс-обёртка для элементов в Selenium
     
     // обёртки работают с одним браузером
     protected readonly IWebDriver Driver = Utils.BrowserUtils.Driver;
     protected readonly By Locator;
     protected readonly WebDriverWait Wait;
 
-    // конструктор
+    // конструкторы
+    public BaseElement(int timeOutSeconds = 10)
+    {
+        Wait = new WebDriverWait(Driver, TimeSpan.FromSeconds(timeOutSeconds));
+    }
     public BaseElement(By locator, int timeOutSeconds = 10)
     {
         Locator = locator;

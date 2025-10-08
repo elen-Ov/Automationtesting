@@ -20,12 +20,11 @@ public class BuyProductsTests
     {
         _welcomePage.OpenWelcomePage();
         var user = new UserBuilder()
-            .WithName("test_user333@gmai.com")
-            .WithPassword("wecvFr@%&")
+            .WithName("gigi_foster@gmail.com")
+            .WithPassword("cvdfer45@!&%")
             .Build();
         _loginForm.LoginUser(user);
         _welcomePage.ClickShopButton();
-       
         _shopPage.IsShopLabelPresentOnPage();
         _shopPage.IsProductPresentOnPage("HTML5 Forms");
         _shopPage.ClickAddToBasketButton("HTML5 Forms");
@@ -34,29 +33,25 @@ public class BuyProductsTests
         var expectedProduct = new Product("HTML5 Forms", "₹280.00");
         _basketPage.IsProductPresentInBasket("HTML5 Forms");
         var actualProducts = _basketPage.GetAllProductsInBasket();
-    
-        // список не пустой
-        Assert.That(actualProducts, Is.Not.Empty);
-        // проверяем наличие ожидаемого товара по названию и цене
+        // Assert
         Assert.That(actualProducts.Any(p => p.ProductName == expectedProduct.ProductName && p.ProductPrice == expectedProduct.ProductPrice), 
             Is.True, $"Ожидаемый товар '{expectedProduct.ProductName}' с ценой '{expectedProduct.ProductPrice}' не найден в корзине");
-        
         _basketPage.ClickProceedToCheckoutButton();
         _checkoutPage.IsCheckoutPageOpen();
-        // возможно их нужно перенести в CheckoutPage
-        _billingDetailsForm.ClickCountryDropDownArrow();
-        _billingDetailsForm.SelectCountryDropdownByText("Belarus");
-        var stringData = StringUtils.GenerateRandomString(5);
+        var country = new UserPersonalData(country: "Belarus");
+        _billingDetailsForm.SelectCountryDropdownByText(country.Country);
         var personalDate = new UserPersonalDataBuilder()
-            .WithFirstname(stringData)
-            .WithLastname(stringData)
-            .WithPhone(stringData)
-            .WithAddress(stringData)
-            .WithCity(stringData)
-            .WithState(stringData)
-            .WithPostcode(stringData)
+            .WithFirstname(StringUtils.GenerateRandomString(5))
+            .WithLastname(StringUtils.GenerateRandomString(5))
+            .WithPhone(StringUtils.GenerateRandomStringWithNumbers(5))
+            .WithAddress(StringUtils.GenerateRandomString(5))
+            .WithCountry("Belarus")
+            .WithCity(StringUtils.GenerateRandomString(5))
+            .WithState(StringUtils.GenerateRandomString(5))
+            .WithPostcode(StringUtils.GenerateRandomStringWithNumbers(5))
             .Build();
         _billingDetailsForm.FillBillingDetailsForm(personalDate);
         _checkoutPage.ClickPlaceOrderButton();
+        _checkoutPage.DismissAlert();
     }
 }

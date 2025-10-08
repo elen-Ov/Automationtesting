@@ -12,16 +12,13 @@ public class RegisterForm : BasePage
     
     public InputElement RegisterEmailFieldInput => new InputElement(_registerFieldEmailLocator);
     public InputElement RegisterPasswordFieldInput => new InputElement(_registerPasswordFieldLocator);
-    //public InputElement RegisterButtonInput => new InputElement(_registerButtonLocator);
     
-    // поменяла на ButtonElement для использования ClickIfEnabled()
     public ButtonElement RegisterButton => new ButtonElement(_registerButtonLocator);
 
     public void RegisterUser(User user)
     {
         RegisterEmailFieldInput.SetUpText(user.UserEmail);
         RegisterPasswordFieldInput.SetUpText(user.Password);
-        //RegisterButtonInput.ClickElement();
         RegisterButton.WaitUntilClickable();
         RegisterButton.ClickIfEnabled();
     }

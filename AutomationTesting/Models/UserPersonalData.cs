@@ -13,7 +13,7 @@ public class UserPersonalData
     public string Postcode { get; set; }
 
     public UserPersonalData(string firstName, string lastName, string phone, 
-        string address, string city, string state, string postcode)
+        string address, string country, string city, string state, string postcode)
     {
         FirstName = firstName;
         LastName = lastName;
@@ -21,8 +21,13 @@ public class UserPersonalData
         Phone = phone;
         Address = address;
         City = city;
-        //Country = country;
+        Country = country;
         State = state;
         Postcode = postcode;
+    }
+    
+    public UserPersonalData(string country)
+    {
+        Country = country;
     }
 }
