@@ -1,12 +1,15 @@
+using AutomationTesting.Utils;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
 
 namespace AutomationTesting.SeleniumFramework;
 
-public class AlertElement
+public class AlertElement : BaseElement
 {
     protected IWebDriver Driver = BrowserUtils.Driver;
-
+    
+    public AlertElement(int timeOutSeconds = 10) : base(timeOutSeconds) { }
+    
     public bool IsAlertPresent(int timeOutSeconds = 10)
     {
         try
@@ -23,21 +26,46 @@ public class AlertElement
 
     public void AlertAccept()
     {
-        Driver.SwitchTo().Alert().Accept();
+        if (IsAlertPresent())
+        {
+            Driver.SwitchTo().Alert().Accept();
+        }
+        else
+        {
+            throw new Exception("Alert not present");
+        } 
     }
 
     public void AlertDismiss()
     {
-        Driver.SwitchTo().Alert().Dismiss();
+        if (IsAlertPresent())
+        {
+            Driver.SwitchTo().Alert().Dismiss();
+        }
+        else
+        {
+            throw new Exception("Alert not present");
+        } 
     }
 
     public string? GetAlertText()
     {
-        return Driver.SwitchTo().Alert().Text;
+        if (IsAlertPresent())
+        {
+            return Driver.SwitchTo().Alert().Text;
+        }
+        throw new Exception("Alert not present");
     }
 
     public void AlertSendText(string text)
     {
-        Driver.SwitchTo().Alert().SendKeys(text);
+        if (IsAlertPresent())  
+        {
+            Driver.SwitchTo().Alert().SendKeys(text);
+        }
+        else
+        {
+            throw new Exception("Alert not present");
+        } 
     }
 }

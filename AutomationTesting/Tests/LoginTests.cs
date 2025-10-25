@@ -6,17 +6,17 @@ namespace AutomationTesting.Tests;
 
 public class LoginTests
 {
-    private WelcomePage welcomePage = new WelcomePage();
-    private LoginForm loginForm = new LoginForm();
+    private readonly WelcomePage _welcomePage = new WelcomePage();
+    private readonly LoginForm _loginForm = new LoginForm();
     
     [Test]
     public void LoginUserTest()
     {
-        welcomePage.OpenPage();
+        _welcomePage.OpenWelcomePage();
         var user = new UserBuilder()
             .WithName("test_user@gmai.com")
             .WithPassword("qazwsxER_123%")
             .Build();
-        loginForm.LoginUser(user);
+        _loginForm.LoginUser(user);
     }
 }

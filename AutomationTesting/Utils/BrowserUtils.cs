@@ -1,7 +1,7 @@
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 
-namespace AutomationTesting;
+namespace AutomationTesting.Utils;
 
 public class BrowserUtils
 {
@@ -24,7 +24,7 @@ public class BrowserUtils
         var options = new ChromeOptions();
         options.AddArgument("--start-maximized");
         var driver = new ChromeDriver(options);
-        // Устанавливаем неявное ожидание в 10 секунд
+        // неявное ожидание в 10 секунд
         driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(10);
         return driver;
     }
