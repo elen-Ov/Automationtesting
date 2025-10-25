@@ -20,18 +20,19 @@ public class BuyProductsTests
     {
         _welcomePage.OpenWelcomePage();
         var user = new UserBuilder()
-            .WithName("gigi_foster@gmail.com")
-            .WithPassword("cvdfer45@!&%")
+            .WithName("Test_user_for_qa_practice@gmail.com")
+            .WithPassword("qazmlpTdrfty1098&@")
             .Build();
         _loginForm.LoginUser(user);
         _welcomePage.ClickShopButton();
-        _shopPage.IsShopLabelPresentOnPage();
+        // Assert
+        Assert.That(_shopPage.IsShopLabelPresentOnPage(), Is.True, "Пользователь не залогинился!");
         _shopPage.IsProductPresentOnPage("HTML5 Forms");
         _shopPage.ClickAddToBasketButton("HTML5 Forms");
         _shopPage.ClickViewBasketButton("HTML5 Forms");
         _basketPage.IsBasketPageOpen();
         var expectedProduct = new Product("HTML5 Forms", "₹280.00");
-        _basketPage.IsProductPresentInBasket("HTML5 Forms");
+        //_basketPage.IsProductPresentInBasket("HTML5 Forms");
         var actualProducts = _basketPage.GetAllProductsInBasket();
         // Assert
         Assert.That(actualProducts.Any(p => p.ProductName == expectedProduct.ProductName && p.ProductPrice == expectedProduct.ProductPrice), 
@@ -52,6 +53,5 @@ public class BuyProductsTests
             .Build();
         _billingDetailsForm.FillBillingDetailsForm(personalDate);
         _checkoutPage.ClickPlaceOrderButton();
-        _checkoutPage.DismissAlert();
     }
 }

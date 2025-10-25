@@ -1,6 +1,7 @@
 using AutomationTesting.Models;
 using AutomationTesting.SeleniumFramework;
 using OpenQA.Selenium;
+using OpenQA.Selenium.Support.UI;
 
 namespace AutomationTesting.Pages;
 
@@ -21,7 +22,7 @@ public class BasketPage : BasePage
         return BasketPageElement.IsDisplayed();
     }
     
-    public bool IsProductPresentInBasket(string productName)
+    /*public bool IsProductPresentInBasket(string productName)
     {
         string name = string.Format(_definiteProductNameLocator, productName);
         // создаем By
@@ -29,7 +30,7 @@ public class BasketPage : BasePage
         // создаем BaseElement для локатора и используйте его метод
         var productElement = new BaseElement(specificProductLocator);
         return productElement.IsDisplayed();
-    }
+    }*/
     
     public List<Product> GetAllProductsInBasket()
     {
@@ -63,14 +64,18 @@ public class BasketPage : BasePage
                 catch (NoSuchElementException)
                 {
                     // если элементы не найдены (например, если строка не содержит товара)
-                    Console.WriteLine("No product elements found, skip.");
+                    //Console.WriteLine("No product elements found, skip.");
+                    //throw new NoSuchElementException("No such product");
+                    throw new Exception("No such product");
                 }
             }
         }
         catch (NoSuchElementException)
         {
             // Если таблица корзины не найдена вообще (корзина пустая), возвращаем пустой список
-            Console.WriteLine("Basket table isn't found.");
+            //Console.WriteLine("Basket table isn't found.");
+            //throw new NoSuchElementException("No such product");
+            throw new Exception("Basket table isn't found.");
         }
         return products;
     }

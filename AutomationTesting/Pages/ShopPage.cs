@@ -10,7 +10,6 @@ public class ShopPage : BasePage
     private readonly string _addToBasketButtonLocator = "//a/h3[text()='{0}']//following::a[text() ='Add to basket']";
     private readonly string _viewBasketButtonLocator = "//a/h3[text()='{0}']//following::a[@title='View Basket']";
     
-    
     //свойство с геттером (expression-bodied property)
     public InputElement ShopLocator => new InputElement(_shopPageLabelLocator);
     
@@ -40,9 +39,8 @@ public class ShopPage : BasePage
 
     public BasketPage ClickViewBasketButton(string productName)
     {
-        string viewButton = string.Format(_viewBasketButtonLocator, productName);
-        By buttonLocator = By.XPath(viewButton);
-        ButtonElement button = new ButtonElement(buttonLocator);
+        ButtonElement button = new ButtonElement(
+            By.XPath(string.Format(_viewBasketButtonLocator, productName)));
         button.ClickIfEnabled();
         return new BasketPage();
     }
